@@ -1366,6 +1366,17 @@ body.topbar-page .detail-img {
   }
   /* END TEST: mobile slideshow contain fix */
 
+  /* Mobile-only crop of the first slide (no grey bars). The inline
+     style on the slide points at slide-new.jpg, hence !important.
+     Size/position stay as the shared mobile .slide rule above (contain,
+     center); white instead of the nth-child(1) grey so the thin bars
+     left by its ~1.86:1 shape in the 16:9 frame are invisible.
+     Desktop keeps slide-new.jpg. */
+  .slide[style*="slide-new.jpg"] {
+    background-image: url('../images/homepage/slide-new-mobile.jpg') !important;
+    background-color: #fff;
+  }
+
   .gallery-stack { padding: 2.8rem 1.6rem 5rem; }
   .cv-wrap { padding: 2.8rem 1.6rem 5rem; }
 
