@@ -304,6 +304,24 @@ body.topbar-page .detail-img {
 .slide:nth-child(4) { background-color: #d1d1d1; }
 .slide:nth-child(5) { background-color: #bfbfbf; }
 
+/* Desktop: lock the slideshow box to the slides' ~16:9 shape so narrower
+   (laptop) windows no longer crop the left/right of every slide. Width is
+   unchanged (still viewport minus the 7cm side margins); height follows
+   from 16:9 and is capped at the old 74vh, so wide windows where 74vh was
+   already the shorter side look exactly as before.
+   The explicit width (identical to the auto width the 7cm side margins
+   produce) is needed: with width:auto, aspect-ratio would transfer the
+   max-height cap back onto the width and shrink/left-shift the box on
+   very wide screens (e.g. 2560x1440). */
+@media (min-width: 701px) {
+  .slideshow {
+    width: calc(100% - 14cm);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 74vh;
+  }
+}
+
 /* ─── GALLERY — single column, stacked ────────────────────── */
 .gallery-stack {
   padding: 38px 5rem 9rem;
