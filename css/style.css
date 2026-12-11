@@ -452,6 +452,68 @@ body.topbar-page .detail-img {
   height: auto;
 }
 
+/* "Natura Arcana" — 4 images in the same two-independent-column masonry
+   as Eternal Sunshine above. Deliberately its own block rather than extra
+   selectors added to Eternal Sunshine's rules: the two series are sized
+   and spaced identically today, but keeping them separate means either
+   can be retuned later without disturbing the other (the same isolation
+   approach the Beginning of the End block below already uses).
+
+   The four rules here restate what Eternal Sunshine needs, for the same
+   reasons: .series-grid flips the base bento CSS grid
+   (css/style.css:374-381) to a 2-column flex row; .series-col makes each
+   column its own independent vertical flex stack (flex: 1 1 0 so the two
+   are equal width, and independent so neither column's heights are
+   forced to line up with the other's — that's what makes it read as true
+   masonry rather than rows); .series-item drops the base item's
+   placeholder background/border and its margin-bottom (the columns' own
+   gap handles spacing now, at both viewports — the mobile base rule
+   .series-item { margin-bottom: 0.8rem } at css/style.css:1317 is plain
+   single-class specificity, so this attribute-scoped rule outranks it
+   without a media-query copy); and .series-item img replaces the base
+   height: 100% / object-fit: cover with width: 100% / height: auto so
+   each image sizes to its own aspect ratio and is never cropped.
+   The base .series-item:nth-child(5n+...) grid-column/grid-row rules
+   (css/style.css:402-406) need no reset — grid-column/grid-row are inert
+   on flex items, exactly as in Eternal Sunshine. */
+.series-section[data-series="natura-arcana"] .series-grid {
+  display: flex;
+  gap: 1.4rem;
+}
+
+.series-section[data-series="natura-arcana"] .series-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  flex: 1 1 0;
+}
+
+.series-section[data-series="natura-arcana"] .series-item {
+  display: block;
+  margin-bottom: 0;
+  background: none;
+  border: none;
+}
+
+.series-section[data-series="natura-arcana"] .series-item img {
+  width: 100%;
+  height: auto;
+}
+
+/* Fix: Natura Arcana's images were rendering visibly offset to the right
+   of the heading's left edge. Left-align the item/img explicitly instead
+   of relying on default stretch/width:100% alone. Desktop only. */
+.series-section[data-series="natura-arcana"] .series-item {
+  align-self: flex-start;
+  margin-left: 0;
+  text-align: left;
+}
+
+.series-section[data-series="natura-arcana"] .series-item img {
+  width: auto;
+  max-width: 100%;
+}
+
 /* "The Beginning of the End" — 5 fully self-contained rows, stacked
    top to bottom. "Self-contained" is the key property: every row
    starts and ends at its own height and nothing spans or persists
@@ -1661,6 +1723,47 @@ body.topbar-page .detail-img {
   .series-section[data-series="eternal-sunshine"] .series-item[data-order="9"]  { order: 9; }
   .series-section[data-series="eternal-sunshine"] .series-item[data-order="10"] { order: 10; }
   /* END TEST: Eternal Sunshine mobile single-column stack */
+
+  /* "Natura Arcana", mobile only — single-column full-width stack,
+     matching the Eternal Sunshine stack above. Scoped to
+     data-series="natura-arcana" only; Eternal Sunshine, Beginning of the
+     End and Furniture are untouched.
+
+     Same mechanics and same reason as Eternal Sunshine's block above:
+     the always-on natura-arcana .series-grid rule
+     (css/style.css:479-482) is a 2-column flex row and applies at every
+     viewport including this one, so it needs flipping here. `order` only
+     reorders siblings within one flex formatting context, and the two
+     .series-col elements are separate nested flex containers — so an
+     item in column 2 could never out-rank one in column 1 by `order`
+     alone. display: contents on .series-col removes the column's own box
+     and promotes its .series-item children to be direct flex items of
+     .series-grid, making all 4 items siblings in a single flex context;
+     flex-direction: column then lets each item's explicit order place it
+     in true 1-4 reading order regardless of which column it started in.
+     (attr() can't feed the numeric `order` property, so these 4 rules
+     mirror the data-order values already in the markup — the same reason
+     Eternal Sunshine spells out its 10.)
+
+     Width, spacing and aspect ratio need no new rules: .series-grid's
+     existing gap: 1.4rem now reads as vertical row-gap once the axis
+     flips, the default align-items: stretch already fills each item to
+     the container's full width, and the natura-arcana
+     .series-item img rule (width: 100%; height: auto) keeps every image
+     at its natural aspect ratio — no cropping. No negative-margin or
+     flex-ratio resets are needed either (unlike Beginning of the End
+     below): this series has none of those desktop hacks to undo. */
+  .series-section[data-series="natura-arcana"] .series-grid {
+    flex-direction: column;
+  }
+  .series-section[data-series="natura-arcana"] .series-col {
+    display: contents;
+  }
+  .series-section[data-series="natura-arcana"] .series-item[data-order="1"] { order: 1; }
+  .series-section[data-series="natura-arcana"] .series-item[data-order="2"] { order: 2; }
+  .series-section[data-series="natura-arcana"] .series-item[data-order="3"] { order: 3; }
+  .series-section[data-series="natura-arcana"] .series-item[data-order="4"] { order: 4; }
+  /* END: Natura Arcana mobile single-column stack */
 
   /* TEST (temporary): Beginning of the End, mobile only — single-column
      full-width stack, matching the Eternal Sunshine stack above. Doesn't

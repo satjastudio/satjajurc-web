@@ -381,6 +381,7 @@ document.querySelectorAll('img').forEach(function(img) {
   var ITEM_SELECTOR =
     '.series-section[data-series="eternal-sunshine"] .series-item, ' +
     '.series-section[data-series="beginning-of-the-end"] .series-item, ' +
+    '.series-section[data-series="natura-arcana"] .series-item, ' +
     '#furniture-grid .furniture-item';
 
   function isMobile() {

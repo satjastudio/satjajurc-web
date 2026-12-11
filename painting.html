@@ -155,8 +155,75 @@
         </div>
       </section>
 
+      <!-- "Natura Arcana" — 4 images. Same structure and behavior as
+           Eternal Sunshine above: two independent masonry columns
+           (.series-col), items interleaved 1,3 left / 2,4 right, with
+           data-order restoring the intended 1-4 viewing order for the
+           shared viewer's thumbnail strip, its prev/next, and the
+           desktop fullscreen lightbox — all three read data-order off
+           .series-item and scope themselves to the enclosing
+           .series-section, so this section is picked up from the DOM
+           with no JS changes and its prev/next cycles within these 4
+           images only. Its grid/column CSS is its own block in
+           css/style.css, scoped to data-series="natura-arcana";
+           Eternal Sunshine's rules are untouched. No loading attribute,
+           matching the other series. data-detail-src points at the same
+           file as data-src here (no separate detail crop exists yet,
+           unlike Eternal Sunshine's item 2) — the JS already falls back
+           to data-src when it's absent, so these can be dropped if a
+           separate crop never arrives. -->
+      <section class="series-section" data-series="natura-arcana">
+        <h2 class="series-heading">Natura Arcana</h2>
+        <div class="series-grid">
+          <div class="series-col">
+            <div class="series-item"
+                 data-order="1"
+                 data-src="images/natura-arcana-01.jpg"
+                 data-detail-src="images/natura-arcana-01.jpg"
+                 data-title="The Things That Winter Dreams Of"
+                 data-year="2026"
+                 data-medium="Oil on wood panel"
+                 data-dimensions="50 × 80 cm">
+              <img src="images/natura-arcana-01.jpg" alt="The Things That Winter Dreams Of">
+            </div>
+            <div class="series-item"
+                 data-order="3"
+                 data-src="images/natura-arcana-03.jpg"
+                 data-detail-src="images/natura-arcana-03.jpg"
+                 data-title="Longevity"
+                 data-year="2026"
+                 data-medium="Oil on wood panel"
+                 data-dimensions="120 × 70 cm">
+              <img src="images/natura-arcana-03.jpg" alt="Longevity">
+            </div>
+          </div>
+          <div class="series-col">
+            <div class="series-item"
+                 data-order="2"
+                 data-src="images/natura-arcana-02.jpg"
+                 data-detail-src="images/natura-arcana-02.jpg"
+                 data-title="Of Miracles and Other Natural Phenomena"
+                 data-year="2026"
+                 data-medium="Oil on canvas"
+                 data-dimensions="30 × 50 cm">
+              <img src="images/natura-arcana-02.jpg" alt="Of Miracles and Other Natural Phenomena">
+            </div>
+            <div class="series-item"
+                 data-order="4"
+                 data-src="images/natura-arcana-04.jpg"
+                 data-detail-src="images/natura-arcana-04.jpg"
+                 data-title="Moralia"
+                 data-year="2026"
+                 data-medium="Oil on canvas"
+                 data-dimensions="65 × 40 cm">
+              <img src="images/natura-arcana-04.jpg" alt="Moralia">
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="series-section" data-series="beginning-of-the-end">
-        <h2 class="series-heading">The Beginning of the End</h2>
+        <h2 class="series-heading">Prima Materia</h2>
         <div class="series-grid">
 
           <!-- Row 1: 3 equal columns -->
