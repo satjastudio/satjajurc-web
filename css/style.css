@@ -320,6 +320,14 @@ body.topbar-page .detail-img {
     aspect-ratio: 16 / 9;
     max-height: 74vh;
   }
+
+  /* slide-new.jpg (~1.91:1) is wider than the 16:9 box, so ~7% of its
+     width must be cropped. Take all of it from the left (doorway) rather
+     than 3.5% from each side, so the arched painting at the right edge
+     stays fully visible. Other slides keep the shared center position. */
+  .slide[style*="slide-new.jpg"] {
+    background-position: right center;
+  }
 }
 
 /* ─── GALLERY — single column, stacked ────────────────────── */
