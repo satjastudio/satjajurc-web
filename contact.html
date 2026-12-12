@@ -78,10 +78,8 @@
       <div class="subscribe-block">
         <p class="subscribe-text">Subscribe to the mailing list for news about upcoming shows and new available paintings.</p>
 
-        <!-- TODO: connect to mailing service — Mailchimp/Buttondown/etc —
-             this form currently only validates client-side and does not
-             store or send submissions anywhere. See the matching TODO in
-             js/main.js's "Subscribe form" handler. -->
+        <!-- Submitted by js/main.js's "Subscribe form" handler to
+             /api/subscribe (Vercel function api/subscribe.js -> Kit). -->
         <!-- novalidate removed and type="text" (not "email") used
              deliberately: with type="email" + required and no novalidate,
              the browser's own constraint validation blocks the submit
@@ -99,10 +97,16 @@
             <label for="subscribeEmail">Email *</label>
             <input type="text" inputmode="email" id="subscribeEmail" name="email" autocomplete="email" required>
           </div>
+          <!-- Honeypot: hidden from people, filled in by bots. -->
+          <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+            <label for="subscribeWebsite">Website</label>
+            <input type="text" id="subscribeWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
           <button type="submit" class="subscribe-btn">Subscribe</button>
         </form>
 
         <p class="subscribe-success" id="subscribeSuccess" hidden>Thanks for subscribing!</p>
+        <p class="subscribe-success" id="subscribeError" role="alert" hidden>Something went wrong, please try again.</p>
       </div>
     </div>
   </main>

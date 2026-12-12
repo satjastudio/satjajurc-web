@@ -777,16 +777,21 @@ document.querySelectorAll('img').forEach(function(img) {
   });
 })();
 
-// Subscribe form (contact.html) — client-side email validation only.
-// TODO: connect to a real mailing service (Mailchimp/Buttondown/etc).
-// This does not store or send the submitted address anywhere yet — it
-// just checks the format and shows a confirmation message in its place.
+// Subscribe form (contact.html). Checks the format client-side, then
+// POSTs {email, website} to /api/subscribe (Vercel function -> Kit).
+// "website" is a hidden honeypot field. On success the form is replaced
+// by the thank-you message; on failure an error line is shown and the
+// typed address stays in the field.
 (function() {
   var form = document.getElementById('subscribeForm');
   if (!form) return;
 
-  var input   = document.getElementById('subscribeEmail');
-  var success = document.getElementById('subscribeSuccess');
+  var input    = document.getElementById('subscribeEmail');
+  var honeypot = document.getElementById('subscribeWebsite');
+  var button   = form.querySelector('.subscribe-btn');
+  var success  = document.getElementById('subscribeSuccess');
+  var error    = document.getElementById('subscribeError');
+  var busy     = false;
   // Standard-enough pattern for client-side format checking (not full
   // RFC 5322): something@something.something, no whitespace.
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -794,12 +799,33 @@ document.querySelectorAll('img').forEach(function(img) {
   form.addEventListener('submit', function(e) {
     e.preventDefault();
 
+    if (busy) return;
+
     if (!EMAIL_RE.test(input.value.trim())) {
       alert('Please enter a valid email address!');
       return;
     }
 
-    form.hidden = true;
-    success.hidden = false;
+    busy = true;
+    button.disabled = true;
+    if (error) error.hidden = true;
+
+    fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: input.value.trim(),
+        website: honeypot ? honeypot.value : ''
+      })
+    }).then(function(res) {
+      if (!res.ok) throw new Error('subscribe failed');
+      form.hidden = true;
+      success.hidden = false;
+    }).catch(function() {
+      if (error) error.hidden = false;
+    }).then(function() {
+      busy = false;
+      button.disabled = false;
+    });
   });
 })();
